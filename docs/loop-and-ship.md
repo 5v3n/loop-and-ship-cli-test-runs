@@ -55,7 +55,17 @@ Address line in posts: `TODO`. Agent messages start with `[Claude via Codex]`.
 | Team / project | `5v3n/loop-and-ship-cli-test-runs` |
 | Issue key in commits | GitHub issue: `#NN` |
 | Labels | non-functional: TODO; open question: `question`; bug: `bug` |
-| Statuses | TODO; this repo currently has no configured status workflow beyond GitHub's open/closed state |
+| Statuses | GitHub Issue statuses listed below; GitHub also exposes `Draft`, currently unused |
+
+| Status | Status category | Kanban term | Queue / activity |
+|---|---|---|---|
+| Backlog | captured | first status | |
+| Todo | ready for delivery | input queue | queue |
+| In progress | in delivery | commitment point | activity |
+| In review | in review | Ready for Review | queue |
+| Done | done | delivery point | |
+| Not planned | canceled | discard / abort | |
+| Duplicate | canceled | discard / abort | |
 
 ## Chat
 
@@ -72,9 +82,11 @@ Address line in posts: `TODO`. Agent messages start with `[Claude via Codex]`.
 |---|---|
 | Repo | `5v3n/loop-and-ship-cli-test-runs` |
 | Stack skills | TODO |
-| Branch per card | `feature/NN-short-name` from `main` |
+| Default branch | `main` |
+| Agent work branches | `codex`, `claude-code`, and a separate branch for each future agent; branch from `main` |
+| Branch per card | TODO; agents currently work on their own branches |
 | Merge style | TODO |
-| Staging | branch `main`, URL TODO, service TODO |
+| Staging | TODO; `main` is the default branch, not a confirmed staging branch |
 | Production | branch TODO, URL TODO, service TODO |
 | Release | TODO |
 | Release extras | TODO |
@@ -93,7 +105,7 @@ Address line in posts: `TODO`. Agent messages start with `[Claude via Codex]`.
 
 ## Chat start
 
-Every chat takes the chat start in `ground-rules` before its first answer. Product additions: none known (TODO).
+Every chat takes the chat start in `ground-rules` before its first answer. Product additions: none.
 
 ## Language
 
