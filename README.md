@@ -20,6 +20,17 @@ A new run gets its own working branch next to `main`, named after the agent, wit
 - The runs share the repo's issues; labels and each run's settings say which issues belong to which run. A run never changes another run's issues, branches or pull requests.
 - GitHub closes issues automatically only on merges into `main`, so cards are closed by the run after their release.
 
+## Test another agent
+
+Any coding agent that can install skills can get a run of its own:
+
+1. Install Loop and Ship for the agent (the skills CLI covers most of them: `npx skills add 5v3n/loop-and-ship`).
+2. Make a working branch next to `main`, named after the agent, and a label of the same name.
+3. Copy card 5 (Install and document Loop and Ship in a coding CLI) as an issue with that label, and let the agent set up its run on its branch and work the card.
+4. Add the agent's row to the table above, through a pull request into `main` that changes only that row.
+
+A run never changes another run's issues, branches or pull requests.
+
 ## Where to look
 
 For a run's settings, roles, statuses and hosting, open its working branch and read its README and `docs/loop-and-ship.md`.
