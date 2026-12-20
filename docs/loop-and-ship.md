@@ -56,7 +56,7 @@ Cards users see get a design draft, approved before the spec (`to-card`, "Design
 | Tool | GitHub Issues |
 | Team / project | `5v3n/loop-and-ship-cli-test-runs`, only issues with the label `claude-code` (the Codex run shares the repo; issues without that label belong to it and are not touched) |
 | Issue key in commits | `#NN`; pull requests name their card with `Refs #NN`, not `Closes #NN`: GitHub only closes issues on merges into `main`, so the agent closes the card itself after the release |
-| Labels | run: `claude-code` (on every card); non-functional: `non-functional`; open question: `question`; bug: `bug` |
+| Labels | run: `claude-code` (on every card and every pull request of this run); non-functional: `non-functional`; open question: `question`; bug: `bug` |
 | Statuses | the status table below, as labels `status: <status>` on open issues; one status label per issue at a time. Done and Canceled are the closed state, no label |
 
 | Status | Status category | Kanban term | Queue / activity |

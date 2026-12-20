@@ -8,7 +8,7 @@ The source of truth for every setting of this run is [`docs/loop-and-ship.md`](d
 
 - `claude-code` is the working branch of this run: what is merged here is released.
 - Each card gets its own branch `feature/NN-short-name` from `claude-code`, and its pull request goes back into `claude-code` (merge commit, never squash, so the spec commit stays visible before the implementation commit).
-- Pull requests name their card with `Refs #NN`. GitHub only closes issues on merges into `main`, so Claude closes the card after the release.
+- Pull requests carry the label `claude-code` and name their card with `Refs #NN`. GitHub only closes issues on merges into `main`, so Claude closes the card after the release.
 - Released commits get the tag `card-NN`.
 
 ## Cards and statuses
