@@ -26,11 +26,11 @@ RSpec.describe "13 - Install and document Loop and Ship in Codex", story: "CARD-
         expect(doc).to match(/Loop and Ship 0\.23\.0\b/)
         expect(doc).to match(/Codex CLI 0\.179\.0\b/)
         expect(doc).to match(/^## Checked$/)
-        expect(doc).to include("Fresh Codex session")
+        expect(doc).to include("Fresh Codex session after setup completion")
         expect(doc).to include("ground-rules")
-        expect(doc).to include("team-memory location and many other settings are still TODO")
+        expect(doc).to include("completed `docs/loop-and-ship.md`, team memory")
         expect(doc).to match(/^## Result$/)
-        expect(doc).to include("works with limits")
+        expect(doc).to match(/^works:/)
       end
     end
   end
@@ -42,7 +42,7 @@ RSpec.describe "13 - Install and document Loop and Ship in Codex", story: "CARD-
       expect(row).not_to be_nil, "no row starting with '| #{CLI[:name]} |' in the README on main"
       aggregate_failures do
         expect(row).to include("`#{CLI[:branch]}`")
-        expect(row).to include("works with limits")
+        expect(row).to include("works")
         expect(row).to include("/blob/#{CLI[:branch]}/#{CLI[:doc]}")
       end
     end
