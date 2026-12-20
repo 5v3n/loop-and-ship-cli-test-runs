@@ -30,7 +30,7 @@ To test Loop and Ship with another CLI:
 
 1. Create a working branch next to `main`, named after the CLI (e.g. `gemini`), and a label with the same name for its issues and pull requests.
 2. Install the Loop and Ship plugin in that CLI (marketplace `5v3n/loop-and-ship`, plugin `loop-and-ship@loop-and-ship`) and run `/loop-and-ship:setup` on the working branch.
-3. Create the CLI's card from the template below as a sub-issue of [#5](https://github.com/5v3n/loop-and-ship-cli-test-runs/issues/5) (Install and document Loop and Ship in a coding CLI), with the CLI's label, and add the CLI to that card's list.
+3. Create the CLI's card from the template below, with the CLI's label.
 4. Add a row for the CLI to the runs table above; the card fills in its result and documentation.
 
 Card template (replace `<CLI>` with the CLI's name and `<cli>` with its working branch):
@@ -49,7 +49,7 @@ As the maker of Loop and Ship, I want to know whether the plugin runs in <CLI>, 
 - The README on `main` has a row for <CLI> with its working branch, the result and a link to that documentation; the other rows stay as they are.
 
 ## Origin
-Template from #5 (Install and document Loop and Ship in a coding CLI).
+Template from the "Contribute" section of the README on `main`.
 ```
 
 Built with [Loop and Ship](https://loopandship.com).
