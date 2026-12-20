@@ -1,6 +1,6 @@
 # Loop and Ship: Loop and Ship CLI Test Runs (Claude Code)
 
-Configuration for the `loop-and-ship` skills in this repo, for the Claude Code test run on branch `claude-code-main`. The Codex run on branch `codex` has its own settings there. Written by `/loop-and-ship:setup`; edit by hand or run it again. No secrets in this file.
+Configuration for the `loop-and-ship` skills in this repo, for the Claude Code test run on its working branch `claude-code`. The repo's default branch is `main`; each run has its own working branch next to it (e.g. `codex`) with its own settings. Written by `/loop-and-ship:setup`; edit by hand or run it again. No secrets in this file.
 
 ## People
 
@@ -13,7 +13,7 @@ Configuration for the `loop-and-ship` skills in this repo, for the Claude Code t
 | Accepts on staging | Sven |
 | Gives the go to merge and release | Sven (standing gos below take precedence for their step) |
 | Merges and releases after the go | the agent |
-| Merge to staging | on green CI once there is a staging; until then there is none, and the merge to `claude-code-main` is the release and waits for Sven's go |
+| Merge to staging | on green CI once there is a staging; until then there is none, and the merge to `claude-code` is the release and waits for Sven's go |
 | Standing go: spec | after a go |
 | Standing go: implement | after the spec approval |
 | Technical cards without spec review | no |
@@ -55,8 +55,8 @@ Cards users see get a design draft, approved before the spec (`to-card`, "Design
 |---|---|
 | Tool | GitHub Issues |
 | Team / project | `5v3n/loop-and-ship-cli-test-runs`, only issues with the label `claude-code` (the Codex run shares the repo; issues without that label belong to it and are not touched) |
-| Issue key in commits | `#NN` |
-| Labels | run: `claude-code` (on every card); non-functional: `non-functional`; open question: `question`; bug: `bug` |
+| Issue key in commits | `#NN`; pull requests name their card with `Refs #NN`, not `Closes #NN`: GitHub only closes issues on merges into `main`, so the agent closes the card itself after the release |
+| Labels | run: `claude-code` (on every card and every pull request of this run); non-functional: `non-functional`; open question: `question`; bug: `bug` |
 | Statuses | the status table below, as labels `status: <status>` on open issues; one status label per issue at a time. Done and Canceled are the closed state, no label |
 
 | Status | Status category | Kanban term | Queue / activity |
@@ -109,11 +109,11 @@ Read by `/flow-dashboard`.
 |---|---|
 | Repo | `5v3n/loop-and-ship-cli-test-runs` |
 | Stack skills | loop-and-ship:github-pages-hosting (static site: HTML, CSS and scripts without a build step) |
-| Branch per card | `feature/NN-short-name` from `claude-code-main` |
+| Branch per card | `feature/NN-short-name` from `claude-code` |
 | Merge style | merge commit |
 | Staging | none: a change is looked at locally before the merge (see `github-pages-hosting`) |
-| Production | branch `claude-code-main` on GitHub Pages, URL TODO (Pages not switched on yet) |
-| Release | card by card: the merge of the card's pull request to `claude-code-main` is the release |
+| Production | branch `claude-code` on GitHub Pages, URL TODO (Pages not switched on yet) |
+| Release | card by card: the merge of the card's pull request to `claude-code` is the release |
 | Release extras | none |
 | Tags | `card-NN` on the released commit |
 | Agents | none |
@@ -123,14 +123,14 @@ Read by `/flow-dashboard`.
 
 | | |
 |---|---|
-| Location | `docs/memory/` on branch `claude-code-main` |
+| Location | `docs/memory/` on branch `claude-code` |
 | Files | `context.md`, `decisions.md`, `open-questions.md` |
 | Lock file | `docs/memory/.lock` |
 | Decisions channel | pinned issue "Team decisions (Claude Code)" |
 
 ## Chat start
 
-Every chat takes the chat start in `ground-rules` before its first answer. Product additions: work on branch `claude-code-main` (not the repo's default branch `codex`), and only on issues with the label `claude-code`.
+Every chat takes the chat start in `ground-rules` before its first answer. Product additions: work on branch `claude-code` (not the default branch `main`), and only on issues with the label `claude-code`.
 
 ## Language
 
@@ -138,5 +138,5 @@ Cards, posts and specs in English. Code and commit messages in English. The chat
 
 ## Project rules
 
-- This repo holds two test runs side by side: Codex on `codex`, Claude Code on `claude-code-main`. Never change, comment on or relabel issues, branches or pull requests of the Codex run.
-- Pull requests of this run target `claude-code-main`, never `codex`.
+- `main` is the default branch and describes the repo; each test run works on its own working branch (Codex on `codex`, Claude Code on `claude-code`). Never change, comment on or relabel issues, branches or pull requests of the Codex run.
+- Pull requests of this run target `claude-code`, never `main` or another run's branch. A change to `main` itself (e.g. its README) goes into a pull request of its own against `main`, still under its card.

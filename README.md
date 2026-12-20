@@ -1,26 +1,19 @@
 # Loop and Ship CLI Test Runs: Claude Code
 
-This branch holds the Claude Code test run of the Loop and Ship workflow. It checks how Claude Code takes cards from refinement to live: GitHub Issues as cards, issue threads for refinement and approvals, test-first specs, pull requests and a release on GitHub Pages.
+This is the working branch of the Claude Code test run. What the repo is for and which runs it holds is on [`main`](https://github.com/5v3n/loop-and-ship-cli-test-runs/tree/main).
 
-The repo holds two runs side by side, and they do not touch each other:
-
-| Run | Base branch | Cards |
-|---|---|---|
-| Codex | `codex` (the repo's default branch) | issues without the label `claude-code` |
-| Claude Code | `claude-code-main` | issues with the label `claude-code` |
-
-The source of truth for every setting is [`docs/loop-and-ship.md`](docs/loop-and-ship.md). This README sums it up; where the two differ, that file wins.
+The source of truth for every setting of this run is [`docs/loop-and-ship.md`](docs/loop-and-ship.md). This README sums it up; where the two differ, that file wins.
 
 ## Branches
 
-- `claude-code-main` is the base of this run: what is merged here is released.
-- Each card gets its own branch `feature/NN-short-name` from `claude-code-main`, and its pull request goes back into `claude-code-main` (merge commit, never squash, so the spec commit stays visible before the implementation commit).
+- `claude-code` is the working branch of this run: what is merged here is released.
+- Each card gets its own branch `feature/NN-short-name` from `claude-code`, and its pull request goes back into `claude-code` (merge commit, never squash, so the spec commit stays visible before the implementation commit).
+- Pull requests carry the label `claude-code` and name their card with `Refs #NN`. GitHub only closes issues on merges into `main`, so Claude closes the card after the release.
 - Released commits get the tag `card-NN`.
-- `claude-code` only holds the commit that enables the plugin; `chore/setup` held the setup.
 
 ## Cards and statuses
 
-- A card is a GitHub issue with the label `claude-code`, titled `NN - Short title`, where `NN` is the issue number.
+- A card of this run is a GitHub issue with the label `claude-code`, titled `NN - Short title`, where `NN` is the issue number. Issues without that label belong to other runs and are not touched.
 - Its body starts with one plain sentence, then the user story, the acceptance criterion, open questions and where it came from.
 - The issue is the card's one post; refinement, spec, review and release happen in its comments. Agent comments start with `[Claude via Claude Code]` and `_The gist:_`.
 - Other labels: `question` for an open question, `non-functional`, `bug`.
@@ -44,7 +37,7 @@ Cards users see get a design draft as a Design artifact in claude.ai, approved b
 
 ## Hosting
 
-The product is a static site (HTML, CSS and scripts without a build step) on GitHub Pages, published from `claude-code-main`. There is no staging: a change is looked at locally before the merge, and the merge is the release. Pages is not switched on yet.
+The product is a static site (HTML, CSS and scripts without a build step) on GitHub Pages, published from `claude-code`. There is no staging: a change is looked at locally before the merge, and the merge is the release. Pages is not switched on yet.
 
 ## Team memory
 
@@ -56,6 +49,6 @@ Cards, posts, specs, code and commits are in English; the chat with Claude is in
 
 ## Working in a chat
 
-Claude Code reads `CLAUDE.md`, which points to `docs/loop-and-ship.md`. A chat about this run works on `claude-code-main` and on issues labeled `claude-code` only. Steps are started with the skills `/loop-and-ship:to-card`, `/loop-and-ship:to-spec`, `/loop-and-ship:implement`, `/loop-and-ship:release` and `/loop-and-ship:ask`.
+Claude Code reads `CLAUDE.md`, which points to `docs/loop-and-ship.md`; the plugin is enabled in `.claude/settings.json`. A chat about this run works on `claude-code` and on issues labeled `claude-code` only. Steps are started with the skills `/loop-and-ship:to-card`, `/loop-and-ship:to-spec`, `/loop-and-ship:implement`, `/loop-and-ship:release` and `/loop-and-ship:ask`.
 
 Built with [Loop and Ship](https://loopandship.com).
