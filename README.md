@@ -6,7 +6,7 @@ This repo tests the [Loop and Ship](https://loopandship.com) workflow with diffe
 
 | Run | Working branch | Cards | Result | Documentation |
 |---|---|---|---|---|
-| Codex | [`codex`](https://github.com/5v3n/loop-and-ship-cli-test-runs/tree/codex) | issues of the Codex run | works with limits | [`docs/cli/codex.md`](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/codex/docs/cli/codex.md) |
+| Codex | [`codex`](https://github.com/5v3n/loop-and-ship-cli-test-runs/tree/codex) | issues of the Codex run | works | [`docs/cli/codex.md`](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/codex/docs/cli/codex.md) |
 | Claude Code | [`claude-code`](https://github.com/5v3n/loop-and-ship-cli-test-runs/tree/claude-code) | issues with the label `claude-code` | works | [`docs/cli/claude-code.md`](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/claude-code/docs/cli/claude-code.md) |
 
 The main question: does Loop and Ship run in coding CLIs other than Claude Code? Claude Code is used to develop Loop and Ship and is the reference; the other CLIs should work through the open skill and plugin standard it uses. Each run installs the plugin, documents the installation on its working branch under `docs/cli/<cli>.md`, and fills its own row: the result is works, works with limits or does not work (card 5, Install and document Loop and Ship in a coding CLI).
